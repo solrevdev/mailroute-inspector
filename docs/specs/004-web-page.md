@@ -23,7 +23,7 @@ The GitHub account is on the Free plan, where Pages only works for public repos.
 | **A. Make this repo public (preferred)** | `solrevdev.com/mailroute-inspector/` | One repo and one workflow. The code is safe to publish: no secrets, fixtures use example domains only, and a scan of the full git history finds no real company domain. |
 | B. A separate public repo, e.g. `solrevdev/mailroute` | `solrevdev.com/mailroute/` | This repo stays private, but its workflow needs a token to push builds to the other repo. More moving parts. |
 
-Making the repo public is the owner's decision. Recheck the history scan just before.
+Decision, 2026-11-18: option A. The owner is happy to make the repo public later. Build and test the page while the repo is private; Pages publishes once it goes public. Recheck the history scan just before. (The account's $10 a month is likely Copilot Pro, which does not include Pages for private repos.)
 
 ## Design
 
