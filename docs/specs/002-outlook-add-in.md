@@ -1,6 +1,6 @@
 # 002: Outlook add-in
 
-Status: Planned, blocked on step 0 | Issue: #2 | Updated: 2026-11-18
+Status: Blocked, needs admin deployment | Issue: #2 | Updated: 2026-11-18
 
 ## Goal
 
@@ -21,7 +21,16 @@ Result, 2026-11-18 (partial):
 
 - **Apps** opens the add-in store at `outlook.cloud.microsoft/host/.../browse`. It lists "Built for your organisation" (Microsoft add-ins only) and the public store.
 - Installed add-ins appear in the message **…** menu under **Add-ins** and open in a side pane (Viva Insights does). So add-ins run on this account.
-- Not yet found: an **Add a custom add-in** option. Next places to look: **Manage your apps** (bottom left of the Apps page), and `https://aka.ms/olksideload`, which opens the classic add-ins dialog with **My add-ins** > **Custom add-ins**.
+- `https://aka.ms/olksideload` opens the classic **Add-Ins for Outlook** dialog. **My add-ins** shows only **Store Add-ins** and **Admin Managed**. There is no **Custom Add-ins** section, so this account cannot sideload. That section appears only for users with the "My Custom Apps" role.
+- Store add-ins can be added, and admin-deployed add-ins (Unsubscribe, My Templates, Bing Maps, Action Items, Viva Insights) work.
+
+**Conclusion: sideloading is blocked.** Ways forward:
+
+1. **Admin deployment (preferred).** An M365 admin uploads the manifest in the admin centre (Settings > Integrated apps > Upload custom apps) and assigns it to one user. It then appears under Admin Managed.
+2. **Allow sideloading.** An admin assigns a role that includes "My Custom Apps" to this user. Broader change to tenant policy; weigh it against the ISO 27001 controls.
+3. **Publish to AppSource.** Needs a Partner Center account, Microsoft review and a public privacy policy. Too heavy for a personal tool.
+
+Admin deployment still needs the add-in files on an HTTPS host (see Hosting).
 
 ## Out of scope
 

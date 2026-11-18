@@ -127,7 +127,7 @@ Planned features each have a spec in [docs/specs/](docs/specs/README.md) and a l
 | Feature | Status |
 | --- | --- |
 | [Gmail support](docs/specs/001-gmail-support.md): Detect from *Show original*, plus-address notes | Planned |
-| [Outlook add-in](docs/specs/002-outlook-add-in.md): headers without opening *View message details* | Planned, depends on whether custom add-ins can be installed |
+| [Outlook add-in](docs/specs/002-outlook-add-in.md): headers without opening *View message details* | Blocked: needs an M365 admin to deploy it |
 
 ## Develop
 
