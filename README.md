@@ -120,6 +120,15 @@ No host permissions, no `storage`, no `clipboardRead`, no `webRequest`, no backg
 - Pasted text cannot prove which headers your own servers added. Forged headers can mislead any header tool.
 - Desktop Chrome and Brave only. Not tested in Edge, Firefox or mobile browsers.
 
+## Roadmap
+
+Planned features each have a spec in [docs/specs/](docs/specs/README.md) and a linked issue.
+
+| Feature | Status |
+| --- | --- |
+| [Gmail support](docs/specs/001-gmail-support.md): Detect from *Show original*, plus-address notes | Planned |
+| [Outlook add-in](docs/specs/002-outlook-add-in.md): headers without opening *View message details* | Planned, depends on whether custom add-ins can be installed |
+
 ## Develop
 
 ```bash
@@ -144,7 +153,7 @@ Test fixtures use `example.com`, `example.net` and `example.org` only. Never com
 | `src/assets/` | Source SVG icons |
 | `public/` | `manifest.json` and generated PNG icons |
 | `tests/` | Unit tests, fixtures and Playwright tests |
-| `docs/` | Architecture, testing, threat model, Outlook notes, releasing, original project brief |
+| `docs/` | Architecture, testing, threat model, Outlook notes, releasing, feature specs, original project brief |
 
 ## Releasing
 

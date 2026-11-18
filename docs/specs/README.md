@@ -1,0 +1,41 @@
+# Feature specs
+
+Each planned feature has one spec here and one GitHub issue that links to it. The spec holds the design and changes through commits. The issue tracks status and discussion.
+
+| # | Feature | Status | Issue |
+| --- | --- | --- | --- |
+| 001 | [Gmail support](001-gmail-support.md) | Planned | [#1](https://github.com/solrevdev/mailroute-inspector/issues/1) |
+| 002 | [Outlook add-in](002-outlook-add-in.md) | Planned, blocked on a sideload check | [#2](https://github.com/solrevdev/mailroute-inspector/issues/2) |
+
+Status values: Idea, Planned, Blocked, In progress, Done, Dropped.
+
+## Writing a spec
+
+Copy the outline below into `NNN-short-name.md`, open an issue that links to it, and add a row above.
+
+```markdown
+# NNN: Title
+
+Status: Idea | Issue: #N | Updated: YYYY-MM-DD
+
+## Goal
+One or two sentences on what the user can do afterwards.
+
+## Out of scope
+
+## Design
+
+## Privacy and permissions
+What new data, permissions or hosts this needs, and why.
+
+## Risks
+
+## Tests
+Unit, e2e and the manual check in the real product.
+
+## Open questions
+
+## Done when
+```
+
+Keep fixtures to `example.com`, `example.net` and `example.org`, as everywhere else in the repo.
