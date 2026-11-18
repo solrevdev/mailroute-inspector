@@ -128,6 +128,10 @@ Planned features each have a spec in [docs/specs/](docs/specs/README.md) and a l
 | --- | --- |
 | [Gmail support](docs/specs/001-gmail-support.md): Detect from *Show original*, plus-address notes | Planned |
 | [Outlook add-in](docs/specs/002-outlook-add-in.md): headers without opening *View message details* | Parked: the tenant blocks custom add-ins |
+| [Firefox](docs/specs/003-firefox.md): same extension, signed for Firefox | Idea |
+| [Web page and bookmarklet](docs/specs/004-web-page-and-bookmarklet.md): use without installing an extension | Idea |
+
+For similar tools and how this one differs, see [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
 
 ## Develop
 
