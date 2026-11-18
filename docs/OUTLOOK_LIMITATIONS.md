@@ -10,11 +10,12 @@ Detection has had one real test so far. The end-to-end tests run against synthet
 
 | Date | Browser | Outlook origin | Result |
 | --- | --- | --- | --- |
-| 2026-11-18 | Chrome, Dev Agents profile, unpacked | `outlook.cloud.microsoft` | Detect from page found the open *Message details* dialog and identified the recipient at High. |
+| 2026-11-18 | Chrome, Dev Agents profile, unpacked | `outlook.cloud.microsoft` | Detect from page found the open *Message details* dialog and identified the recipient at High. A second run showed the Close button label being read as body text; fixed. |
 
 What that test showed about the real dialog:
 
 - The dialog text starts with the title "Message details". The scan and the parser now skip text above the first header.
+- The dialog text ends with its Close button label. The scan drops it.
 - Folded headers lose their indent, and blank lines appear inside them (for example inside `ARC-Seal` before `b=`). The parser used to stop at the first blank line, which could drop later headers. It now reads on when the next lines still look like headers, and still stops at a real message body, including a forwarded message quoted in it.
 
 ## What detection does

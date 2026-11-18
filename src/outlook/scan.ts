@@ -57,10 +57,27 @@ export function scanPageForHeaders(): OutlookScanResult {
   }
 
   // Drop anything above the first header line, such as the dialog title.
+  const BUTTON_LABELS = /^(close|ok|cancel|done|copy|back|fermer|schließen|cerrar|chiudi|sluiten)$/i;
   function normalise(text: string): string {
     const lines = text.replace(/\r\n?/g, '\n').split('\n');
     const first = lines.findIndex((l) => fieldLine.test(l));
-    return (first > 0 ? lines.slice(first) : lines).join('\n').trim();
+    const out = first > 0 ? lines.slice(first) : lines;
+    // Drop dialog buttons after the headers, such as "Close". Known labels go
+    // always; other short letters-only lines only after a blank line, so a
+    // header fold is never cut.
+    for (;;) {
+      while (out.length && (out[out.length - 1] ?? '').trim() === '') out.pop();
+      const last = (out[out.length - 1] ?? '').trim();
+      if (BUTTON_LABELS.test(last)) {
+        out.pop();
+        continue;
+      }
+      let k = out.length;
+      while (k > 0 && /^[A-Za-z][A-Za-z ]{0,19}$/.test((out[k - 1] ?? '').trim())) k--;
+      if (k === out.length || k === 0 || (out[k - 1] ?? '').trim() !== '') break;
+      out.length = k;
+    }
+    return out.join('\n').trim();
   }
 
   // (a) A selection the user made on purpose wins.

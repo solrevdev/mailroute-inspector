@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SYNTHETIC Outlook-like fixture: message details as rendered text</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; }
+  .banner { background: #ffe9a8; padding: 8px 12px; font-weight: 600; }
+  [role="dialog"] { border: 1px solid #999; margin: 16px; padding: 12px; background: #fff; }
+  .headers { white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<!-- SYNTHETIC TEST FIXTURE. Not real Outlook and not real mail. It copies the
+     shape seen in a real "Message details" dialog in November 2026: a title,
+     header text in a plain element (no pre or textarea), blank lines inside
+     folded ARC headers with the indent lost, and a Close button. Example
+     domains only. -->
+<div class="banner">SYNTHETIC test fixture: not real Outlook. Example data only.</div>
+<div role="dialog" aria-modal="true" aria-label="Message details">
+  <h2>Message details</h2>
+  <div class="headers">Received: from AB1P123MB0001.GBRP123.PROD.OUTLOOK.COM (2603:10a6::1)
+ by CD2P123MB0002.GBRP123.PROD.OUTLOOK.COM with HTTPS; Tue, 17 Nov 2026
+ 00:38:06 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=example.org; cv=pass;
+
+b=QkWPFgn+WpBUfChE/my688wumLrYev/vMKYi0jzEClblaMFgkJ2NvePCe4AVOSyGPznqyuHml1dpJ
+ePCe4AVOSyGPznqyuHml1dpJKwvvUW3TbLTurGRFGMBg4jd8OkHtat
+==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=example.org;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=XT+8LGK6WeREbHkL1Va4T4b/eNyKaSw2PailEFEodAU=;
+
+b=oZLrrJNFeul12RcRTZjfWmIDoyVGdHRia2RgYlpOaP48I61Bk51BXitXHAZqNlgMIW2M9sIU+vC
+ARC-Authentication-Results: i=2; mx.example.org 1; spf=softfail smtp.rcpttodomain=example.com
+Received: from mail.example.net by gateway.example.org with ESMTP
+ for &lt;software@example.com&gt;; Tue, 17 Nov 2026 00:14:52 +0000
+From: Notifications &lt;notification@example.net&gt;
+To: software &lt;software@example.com&gt;
+Subject: Service update
+Message-ID: &lt;sample@example.net&gt;
+X-antispameurope-recipient: software@example.com
+X-antispameurope-Mailarchiv: E-Mail archived by www.example.org for: software@example.com
+Return-Path: &lt;bounce@example.net&gt;
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?us-ascii?Q?7oFDL808T18egyss5pcSXHzc0xB/DD9j6OqlQvyCNfLISh7ij2YEQZDOshdo?=
+ =?us-ascii?Q?j7mKHm3QxQimpDlZZiJm6uk9q+wdmzStVIPk6/iTbZBA?=</div>
+  <div><button type="button">Close</button></div>
+</div>
+</body>
+</html>

@@ -1,6 +1,7 @@
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { analyse } from '../../src/evidence/index';
 import { scanPageForHeaders } from '../../src/outlook/scan';
 
 // Serialising the function the same way chrome.scripting does (via its
@@ -45,4 +46,18 @@ test('a header selection made by the user wins over dialogs', async ({ page: p }
   expect(result.source).toBe('selection');
   expect(result.text).toContain('sales@example.com');
   expect(result.text).not.toContain('software@example.com');
+});
+
+test('reads a dialog shaped like real Outlook without the title or Close button', async ({ page: p }) => {
+  await p.goto(page('outlook-like-real-dialog.html'));
+  const result = await p.evaluate(scanPageForHeaders);
+  expect(result.kind).toBe('headers');
+  if (result.kind !== 'headers') return;
+  expect(result.text.startsWith('Received:')).toBe(true);
+  expect(result.text).not.toMatch(/Close\s*$/);
+  expect(result.text).not.toContain('Message details');
+  const a = analyse(result.text);
+  expect(a.recipient).toBe('software@example.com');
+  expect(a.level).toBe('high');
+  expect(a.warnings).toEqual([]);
 });

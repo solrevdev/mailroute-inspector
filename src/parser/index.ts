@@ -86,7 +86,7 @@ export function parseHeaders(input: string): ParseResult {
       flush();
       warnings.push({
         code: 'body-ignored',
-        message: 'Text after the first blank line was treated as the message body and ignored.',
+        message: bodyIgnoredMessage(lines, j),
         line: lineNo,
       });
       break;
@@ -195,6 +195,14 @@ function headerContinuation(
     return 'fold';
   }
   return 'body';
+}
+
+function bodyIgnoredMessage(lines: string[], j: number): string {
+  const rest = lines.slice(j).filter((l) => l.trim() !== '').length;
+  const first = (lines[j] ?? '').trim();
+  // Show only a short start of the line so the user can find it in the text.
+  const preview = first.length > 40 ? `${first.slice(0, 40)}…` : first;
+  return `Stopped at a blank line. The ${rest} line${rest === 1 ? '' : 's'} after it were treated as the message body and ignored, starting with "${preview}".`;
 }
 
 /** Find all fields with a given name, case-insensitively, in input order. */

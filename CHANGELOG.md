@@ -24,6 +24,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Read past the blank lines that Outlook's message-details view puts inside folded headers, instead of stopping early.
 - Skip the dialog title above the first header without a warning.
+- Drop the dialog's Close button text after the headers, which made the parser stop early.
+- The "treated as the message body" warning now quotes the line where parsing stopped.
 - Wrap a long recipient after the @, not at a hyphen in the domain.
 
 [Unreleased]: https://github.com/solrevdev/mailroute-inspector/compare/v0.1.0...HEAD
