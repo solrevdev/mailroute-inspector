@@ -17,7 +17,11 @@ The add-in is worth building only if a custom add-in can be installed on this ac
 
 Microsoft moves these menus. Check against the current Microsoft Learn page on sideloading Outlook add-ins when doing this.
 
-Result: _not checked yet_.
+Result, 2026-11-18 (partial):
+
+- **Apps** opens the add-in store at `outlook.cloud.microsoft/host/.../browse`. It lists "Built for your organisation" (Microsoft add-ins only) and the public store.
+- Installed add-ins appear in the message **…** menu under **Add-ins** and open in a side pane (Viva Insights does). So add-ins run on this account.
+- Not yet found: an **Add a custom add-in** option. Next places to look: **Manage your apps** (bottom left of the Apps page), and `https://aka.ms/olksideload`, which opens the classic add-ins dialog with **My add-ins** > **Custom add-ins**.
 
 ## Out of scope
 

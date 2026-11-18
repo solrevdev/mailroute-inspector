@@ -2,7 +2,7 @@
 
 A privacy-first Chrome and Brave extension that tells you which of your addresses an email was sent to, using its raw internet headers.
 
-> Status: 0.1.0, in development. The paste-headers flow is the reliable path. Outlook on the web detection is best effort. It worked once in Chrome on `outlook.cloud.microsoft` (18 November 2026); Brave is untested.
+> Status: 0.1.0, in development. The paste-headers flow is the reliable path. Outlook on the web detection is best effort. It works in Chrome and Brave on `outlook.cloud.microsoft` (tested 18 November 2026).
 
 ![MailRoute Inspector popup](docs/screenshots/popup-light.png)
 

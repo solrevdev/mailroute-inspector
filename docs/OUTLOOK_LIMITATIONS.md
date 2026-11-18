@@ -11,6 +11,7 @@ Detection has had one real test so far. The end-to-end tests run against synthet
 | Date | Browser | Outlook origin | Result |
 | --- | --- | --- | --- |
 | 2026-11-18 | Chrome, Dev Agents profile, unpacked | `outlook.cloud.microsoft` | Detect from page found the open *Message details* dialog and identified the recipient at High. A second run showed the Close button label being read as body text; fixed. |
+| 2026-11-18 | Brave, unpacked | `outlook.cloud.microsoft` | Detect from page and paste both identified the recipient at High with no warnings. |
 
 What that test showed about the real dialog:
 
