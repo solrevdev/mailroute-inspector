@@ -5,9 +5,9 @@ Each planned feature has one spec here and one GitHub issue that links to it. Th
 | # | Feature | Status | Issue |
 | --- | --- | --- | --- |
 | 001 | [Gmail support](001-gmail-support.md) | Planned | [#1](https://github.com/solrevdev/mailroute-inspector/issues/1) |
-| 002 | [Outlook add-in](002-outlook-add-in.md) | Blocked: tenant blocks sideloading, needs admin deployment | [#2](https://github.com/solrevdev/mailroute-inspector/issues/2) |
+| 002 | [Outlook add-in](002-outlook-add-in.md) | Parked: tenant blocks custom add-ins | [#2](https://github.com/solrevdev/mailroute-inspector/issues/2) |
 
-Status values: Idea, Planned, Blocked, In progress, Done, Dropped.
+Status values: Idea, Planned, Blocked, Parked, In progress, Done, Dropped. Parked means not possible now, kept for later.
 
 ## Writing a spec
 

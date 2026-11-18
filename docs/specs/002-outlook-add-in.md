@@ -1,6 +1,6 @@
 # 002: Outlook add-in
 
-Status: Blocked, needs admin deployment | Issue: #2 | Updated: 2026-11-18
+Status: Parked, not available on this tenant | Issue: #2 | Updated: 2026-11-18
 
 ## Goal
 
@@ -24,7 +24,7 @@ Result, 2026-11-18 (partial):
 - `https://aka.ms/olksideload` opens the classic **Add-Ins for Outlook** dialog. **My add-ins** shows only **Store Add-ins** and **Admin Managed**. There is no **Custom Add-ins** section, so this account cannot sideload. That section appears only for users with the "My Custom Apps" role.
 - Store add-ins can be added, and admin-deployed add-ins (Unsubscribe, My Templates, Bing Maps, Action Items, Viva Insights) work.
 
-**Conclusion: sideloading is blocked.** Ways forward:
+**Conclusion: sideloading is blocked, and the owner is not an M365 admin, so the add-in is parked.** The browser extension's paste and Detect flows cover the need. Revisit only if one of these changes:
 
 1. **Admin deployment (preferred).** An M365 admin uploads the manifest in the admin centre (Settings > Integrated apps > Upload custom apps) and assigns it to one user. It then appears under Admin Managed.
 2. **Allow sideloading.** An admin assigns a role that includes "My Custom Apps" to this user. Broader change to tenant policy; weigh it against the ISO 27001 controls.
