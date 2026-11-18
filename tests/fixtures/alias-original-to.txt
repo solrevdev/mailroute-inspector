@@ -1,0 +1,12 @@
+Delivered-To: mailbox@example.com
+Received: by mx.example.com (Postfix, from userid 0) id 4ABC; Tue, 17 Nov 2026 09:00:02 +0000
+X-Original-To: sales@example.com
+Received: from out.example.net (out.example.net [192.0.2.10])
+	by mx.example.com (Postfix) with ESMTPS id 4ABC;
+	Tue, 17 Nov 2026 09:00:01 +0000
+Return-Path: <orders@example.net>
+From: Orders <orders@example.net>
+To: Sales Team <sales@example.com>
+Subject: New order
+Date: Tue, 17 Nov 2026 09:00:00 +0000
+Message-ID: <order-1@example.net>

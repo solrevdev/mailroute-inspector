@@ -1,0 +1,8 @@
+Received: from mail.example.net by gateway.example.org with ESMTP for <software@example.com>; Tue, 17 Nov 2026 00:14:52 +0000
+From: Notifications <notification@example.net>
+To: software@example.com
+Subject: Service update
+Message-ID: <sample@example.net>
+X-antispameurope-recipient: software@example.com
+X-antispameurope-Mailarchiv: E-Mail archived for: software@example.com
+Return-Path: <bounce@example.net>

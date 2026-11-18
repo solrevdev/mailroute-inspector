@@ -1,0 +1,7 @@
+Received: from mail.example.net by gateway.example.org with ESMTP for <software@example.com>; Tue, 17 Nov 2026 00:14:52 +0000
+From: "<img src=x onerror=alert(1)>" <attacker@example.net>
+To: "<script>alert('x')</script>" <software@example.com>
+Subject: <b>bold</b><script>document.title='pwned'</script>
+Message-ID: <xss@example.net>
+X-antispameurope-recipient: software@example.com
+X-Note: <iframe src="https://example.net/"></iframe>

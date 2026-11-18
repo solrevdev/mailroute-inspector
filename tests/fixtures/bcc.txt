@@ -1,0 +1,6 @@
+Received: from mail.example.net by gateway.example.org with ESMTP for <hidden@example.com>; Tue, 17 Nov 2026 12:00:00 +0000
+From: Newsletter <news@example.net>
+To: undisclosed-recipients:;
+Subject: Monthly update
+Message-ID: <bcc-1@example.net>
+X-antispameurope-recipient: hidden@example.com

@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check tag matches package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${version}" >&2
+            exit 1
+          fi
+
+      - run: npm run check
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npx playwright test
+
+      - name: Package
+        run: npm run package
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          name="mailroute-inspector-${GITHUB_REF_NAME}.zip"
+          (cd release && sha256sum "$name" > "$name.sha256")
+          gh release create "${GITHUB_REF_NAME}" "release/$name" "release/$name.sha256" \
+            --title "MailRoute Inspector ${GITHUB_REF_NAME}" \
+            --notes "Unzip, then open chrome://extensions or brave://extensions, turn on Developer mode, choose Load unpacked and select the unzipped folder. See CHANGELOG.md for changes." \
+            --verify-tag

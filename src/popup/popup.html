@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MailRoute Inspector</title>
+  <link rel="icon" href="/icons/icon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.ts"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead">
+      <img class="masthead__icon" src="/icons/icon-48.png" width="32" height="32" alt="">
+      <div>
+        <h1 class="masthead__title">MailRoute Inspector</h1>
+        <p class="masthead__tagline">Which address received this email?</p>
+      </div>
+    </header>
+
+    <section class="input">
+      <div class="input__head">
+        <label id="headers-label" class="input__label" for="headers">Message headers</label>
+        <span class="input__hint" id="headers-hint"><kbd class="kbd-mod">Ctrl</kbd>+<kbd>Enter</kbd> to analyse</span>
+      </div>
+      <textarea id="headers" class="input__field" rows="5" spellcheck="false" autocomplete="off"
+        autocapitalize="off" autofocus aria-describedby="headers-hint"
+        placeholder="Paste the raw internet headers here"></textarea>
+      <div class="actions">
+        <button type="button" id="detect" class="btn btn--primary">Detect from page</button>
+        <button type="button" id="copy-evidence" class="btn" disabled>Copy evidence</button>
+        <button type="button" id="clear" class="btn btn--quiet">Clear</button>
+      </div>
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+      <details class="howto" id="howto">
+        <summary>How to get headers from Outlook</summary>
+        <ol>
+          <li>Open the message.</li>
+          <li>Select <strong>… (More actions)</strong>, then <strong>View</strong>, then <strong>View message details</strong>.</li>
+          <li>Select all the text in the box and copy it.</li>
+          <li>Paste it into the field above.</li>
+        </ol>
+      </details>
+    </section>
+
+    <p id="live-summary" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+    <section id="result" class="result" aria-label="Result"></section>
+
+    <footer class="footer">
+      <svg class="footer__icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect x="2" y="5" width="8" height="6" rx="1.5" fill="currentColor"/>
+        <path d="M4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      Analysed locally – no email data sent
+    </footer>
+  </div>
+</body>
+</html>

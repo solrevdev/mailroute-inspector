@@ -10,7 +10,8 @@
 .Spotlight-V100
 .Trashes
 .fseventsd
-Icon?
+# macOS folder icon file is named "Icon\r"; "Icon?" would also ignore icons/ folders.
+Icon[\r]
 
 # Windows
 Thumbs.db
@@ -72,3 +73,10 @@ _site/
 .jekyll-metadata
 node_modules/
 dist/
+release/
+test-results/
+playwright-report/
+
+# Local AI chat exports and scratch prompts: may hold real mail data
+*_ChatGPT_*.md
+*_Claude_*.md

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>SYNTHETIC Outlook-like fixture: message view without headers</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; }
+  .banner { background: #ffe9a8; padding: 8px 12px; font-weight: 600; }
+  .reading { padding: 16px; }
+  [role="dialog"] { border: 1px solid #999; margin: 16px; padding: 12px; background: #fff; }
+  pre { white-space: pre-wrap; font: 12px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<!-- SYNTHETIC TEST FIXTURE. This is not real Outlook and not real mail. It
+     only imitates the rough shape of a message view so tests are repeatable.
+     All addresses use reserved example domains. -->
+<div class="banner">SYNTHETIC test fixture: not real Outlook. Example data only.</div>
+<main class="reading" aria-label="Reading pane">
+  <h1>Service update</h1>
+  <p>From: Notifications &lt;notification@example.net&gt;</p>
+  <p>To: software@example.com</p>
+  <p>Subject: Service update</p>
+  <p>Hello, this is a synthetic message body. Reply-To: nobody@example.org</p>
+</main>
+</body>
+</html>

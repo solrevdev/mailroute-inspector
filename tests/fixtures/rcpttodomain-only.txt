@@ -1,0 +1,6 @@
+ARC-Authentication-Results: i=1; mx.example.org; spf=pass smtp.mailfrom=example.net;
+ dkim=pass header.d=example.net; arc=none smtp.remote-ip=192.0.2.1;
+ smtp.rcpttodomain=example.com
+From: Sender <sender@example.net>
+Subject: No recipient fields
+Message-ID: <domain-only@example.net>

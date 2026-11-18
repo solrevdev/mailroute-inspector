@@ -1,0 +1,14 @@
+Received: from relay.example.org (relay.example.org [198.51.100.7])
+	by inbox.example.com with ESMTPS
+	for <final@example.com>; Tue, 17 Nov 2026 10:00:05 +0000
+Received: from mx.example.org (mx.example.org [198.51.100.6])
+	by relay.example.org with ESMTP
+	for <forwarder@example.org>; Tue, 17 Nov 2026 10:00:03 +0000
+Received: from smtp.example.net (smtp.example.net [192.0.2.20])
+	by mx.example.org with ESMTPS
+	for <john@example.org>; Tue, 17 Nov 2026 10:00:01 +0000
+Return-Path: <SRS0=AbCd=TT=example.net=alice@example.org>
+From: Alice <alice@example.net>
+To: John <john@example.org>
+Subject: Forwarded hello
+Message-ID: <fwd-1@example.net>
