@@ -7,7 +7,7 @@ Each planned feature has one spec here and one GitHub issue that links to it. Th
 | 001 | [Gmail support](001-gmail-support.md) | Planned | [#1](https://github.com/solrevdev/mailroute-inspector/issues/1) |
 | 002 | [Outlook add-in](002-outlook-add-in.md) | Parked: tenant blocks custom add-ins | [#2](https://github.com/solrevdev/mailroute-inspector/issues/2) |
 | 003 | [Firefox](003-firefox.md) | Idea | [#3](https://github.com/solrevdev/mailroute-inspector/issues/3) |
-| 004 | [Web page and bookmarklet](004-web-page-and-bookmarklet.md) | Idea | [#4](https://github.com/solrevdev/mailroute-inspector/issues/4) |
+| 004 | [Hosted web page](004-web-page.md) | Planned | [#4](https://github.com/solrevdev/mailroute-inspector/issues/4) |
 
 Status values: Idea, Planned, Blocked, Parked, In progress, Done, Dropped. Parked means not possible now, kept for later.
 
