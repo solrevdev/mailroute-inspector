@@ -56,8 +56,11 @@ export function scanPageForHeaders(): OutlookScanResult {
     return style.visibility !== 'hidden' && style.display !== 'none';
   }
 
+  // Drop anything above the first header line, such as the dialog title.
   function normalise(text: string): string {
-    return text.replace(/\r\n?/g, '\n').trim();
+    const lines = text.replace(/\r\n?/g, '\n').split('\n');
+    const first = lines.findIndex((l) => fieldLine.test(l));
+    return (first > 0 ? lines.slice(first) : lines).join('\n').trim();
   }
 
   // (a) A selection the user made on purpose wins.

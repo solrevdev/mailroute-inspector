@@ -409,6 +409,15 @@ kbd {
   user-select: all;
 }
 
+.address--long {
+  font-size: 14px;
+}
+
+.address-part {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .address--final {
   font-size: 13.5px;
   font-weight: 500;

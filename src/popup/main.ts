@@ -33,6 +33,20 @@ const DEBOUNCE_MS = 250;
 type Attrs = Record<string, string>;
 type Child = Node | string | null | undefined | false;
 
+/**
+ * Split an address so it wraps after the @ rather than at a hyphen in the
+ * domain: a break at "-" reads like part of the address. textContent is unchanged.
+ */
+function addressParts(address: string): Child[] {
+  const at = address.lastIndexOf('@');
+  if (at < 0) return [address];
+  return [
+    h('span', { class: 'address-part' }, [address.slice(0, at + 1)]),
+    document.createElement('wbr'),
+    h('span', { class: 'address-part' }, [address.slice(at + 1)]),
+  ];
+}
+
 function h(tag: string, attrs: Attrs = {}, children: Child[] = []): HTMLElement {
   const node = document.createElement(tag);
   for (const [name, value] of Object.entries(attrs)) {
@@ -153,7 +167,11 @@ function routeCard(a: Analysis, recipient: string): HTMLElement {
   const first = h('div', { class: 'route__stop' }, [
     h('div', { class: 'route__top' }, [h('span', { class: 'route__label' }, [label]), badge(a.level)]),
     h('div', { class: 'address-row' }, [
-      h('span', { class: 'address', 'data-testid': 'recipient' }, [recipient]),
+      h(
+        'span',
+        { class: recipient.length > 28 ? 'address address--long' : 'address', 'data-testid': 'recipient' },
+        addressParts(recipient),
+      ),
       copyButton(recipient, 'Copy', 'address'),
     ]),
   ]);

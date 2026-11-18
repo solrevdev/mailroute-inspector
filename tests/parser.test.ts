@@ -40,7 +40,7 @@ describe('parseHeaders', () => {
   });
 
   it('stops at the first blank line and ignores the body', () => {
-    const r = parseHeaders('To: a@example.com\n\nX-Original-To: body@example.com\n');
+    const r = parseHeaders('To: a@example.com\n\nHello there,\nX-Original-To: body@example.com\nThanks\n');
     expect(r.fields).toHaveLength(1);
     expect(r.warnings.map((w) => w.code)).toContain('body-ignored');
   });
@@ -132,5 +132,50 @@ describe('hostile display names', () => {
   it('finds the address behind a quoted display name containing angle brackets', () => {
     expect(extractAddressList(`"<script>alert('x')</script>" <software@example.com>`)).toEqual(['software@example.com']);
     expect(extractAddressList(`"evil@example.org" <real@example.com>`)).toEqual(['real@example.com']);
+  });
+});
+
+describe('Outlook message-details format', () => {
+  const outlook = [
+    'Message details',
+    'Received: from AB1P123MB0001.GBRP123.PROD.OUTLOOK.COM (2603:10a6::1)',
+    ' by CD2P123MB0002.GBRP123.PROD.OUTLOOK.COM with HTTPS; Tue, 17 Nov 2026 00:38:06 +0000',
+    'ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=example.org; cv=pass;',
+    '',
+    'b=QkWPFgn+WpBUfChE/my688wumLrYev/vMKYi0jzEClblaMFgkJ2NvePCe4AVOSyGPznqyuHml1dpJ',
+    'ePCe4AVOSyGPznqyuHml1dpJKwvvUW3TbLTurGRFGMBg4jd8OkHtat==',
+    '',
+    'ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=example.org;',
+    ' bh=XT+8LGK6WeREbHkL1Va4T4b/eNyKaSw2PailEFEodAU=;',
+    '',
+    'b=oZLrrJNFeul12RcRTZjfWmIDoyVGdHRia2RgYlpOaP48I61Bk51BXitXHAZqNlgMIW2M9sIU+vC',
+    'ARC-Authentication-Results: i=2; mx.example.org 1; spf=softfail smtp.rcpttodomain=example.com',
+    'From: Sender <sender@example.net>',
+    '',
+    'To: Software <software@example.com>',
+    'Subject: Test',
+    'X-antispameurope-recipient: software@example.com',
+  ].join('\n');
+
+  it('skips the dialog title and reads past blank lines inside folded headers', () => {
+    const r = parseHeaders(outlook);
+    expect(r.fields[0]!.name).toBe('Received');
+    expect(r.fields.map((f) => f.name)).toContain('X-antispameurope-recipient');
+    expect(r.fields.find((f) => f.name === 'ARC-Seal')!.value).toContain('b=QkWPF');
+    expect(r.warnings.map((w) => w.code)).not.toContain('body-ignored');
+    expect(r.warnings.map((w) => w.code)).not.toContain('malformed-line');
+  });
+
+  it('does not read a forwarded message in the body as headers', () => {
+    const r = parseHeaders(
+      'Received: from a by b for <me@example.com>; date\nTo: me@example.com\n\nFrom: Other <x@example.net>\nSent: Monday\nTo: other@example.org\nSubject: Fwd\n',
+    );
+    expect(r.fields.map((f) => f.name)).toEqual(['Received', 'To']);
+    expect(r.warnings.map((w) => w.code)).toContain('body-ignored');
+  });
+
+  it('stops at a MIME body after the headers', () => {
+    const r = parseHeaders('X-Original-To: a@example.com\nContent-Type: multipart/mixed; boundary="b1"\n\n--b1\nContent-Type: text/plain\n\nHello\n');
+    expect(r.fields).toHaveLength(2);
   });
 });

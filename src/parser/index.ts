@@ -58,19 +58,37 @@ export function parseHeaders(input: string): ParseResult {
   };
 
   let malformed = 0;
+  let skippedLeading = 0;
+  let seenGap = false;
   for (let i = start; i < lines.length; i++) {
     const line = lines[i] ?? '';
     const lineNo = i + 1;
 
     if (line.trim() === '') {
-      flush();
-      if (lines.slice(i + 1).some((l) => l.trim() !== '')) {
-        warnings.push({
-          code: 'body-ignored',
-          message: 'Text after the first blank line was treated as the message body and ignored.',
-          line: lineNo,
-        });
+      // Outlook's "View message details" view inserts blank lines inside
+      // folded headers (ARC-Seal, DKIM-Signature). Only stop when what follows
+      // does not look like more headers, otherwise later headers are lost.
+      let j = i + 1;
+      while (j < lines.length && (lines[j] ?? '').trim() === '') j++;
+      if (j >= lines.length) break;
+      const kind = headerContinuation(lines, j, current !== null, seenGap);
+      if (kind === 'field') {
+        flush();
+        seenGap = true;
+        i = j - 1;
+        continue;
       }
+      if (kind === 'fold') {
+        seenGap = true;
+        i = j - 1;
+        continue;
+      }
+      flush();
+      warnings.push({
+        code: 'body-ignored',
+        message: 'Text after the first blank line was treated as the message body and ignored.',
+        line: lineNo,
+      });
       break;
     }
 
@@ -97,11 +115,17 @@ export function parseHeaders(input: string): ParseResult {
 
     // Some viewers unfold headers badly and drop the leading whitespace. Treat a
     // stray line as a continuation rather than discarding evidence.
-    malformed++;
-    if (current) {
-      current.value.push(line.trim());
-      current.raw.push(line);
+    if (!current) {
+      // Text before the first header, such as a dialog title ("Message
+      // details") copied with the headers. Skip it.
+      skippedLeading++;
+      continue;
     }
+    current.value.push(line.trim());
+    current.raw.push(line);
+    // Outlook drops the indent on folded lines; that is expected, not malformed.
+    if (FOLD_LEFTOVER_RE.test(line.trim())) continue;
+    malformed++;
     if (malformed <= 3) {
       warnings.push({
         code: 'malformed-line',
@@ -111,6 +135,13 @@ export function parseHeaders(input: string): ParseResult {
     }
   }
   flush();
+
+  if (skippedLeading > 3 && fields.length > 0) {
+    warnings.push({
+      code: 'malformed-line',
+      message: `${skippedLeading} lines before the first header were skipped.`,
+    });
+  }
 
   if (fields.length >= MAX_FIELDS) {
     warnings.push({
@@ -124,6 +155,46 @@ export function parseHeaders(input: string): ParseResult {
   }
 
   return { fields, warnings, truncated };
+}
+
+// Pieces of a folded value that lost their indent: "b=...", encoded words, base64 runs, "==".
+const FOLD_LEFTOVER_RE = /^(?:[a-z]{1,4}=\S|=\?[^?\s]+\?[BbQq]\?|[A-Za-z0-9+/]{16,}={0,2}$|={1,2}$)/;
+
+/**
+ * After a blank line, decide whether line j starts another header ('field'),
+ * continues the current folded header ('fold'), or starts the body ('body').
+ * Looks ahead so a body line such as "Note: see below" does not count.
+ */
+// Fields a forwarded message quotes in its body. After a blank line these only
+// count as headers once the input has already shown Outlook-style gaps.
+const PRESENTATION_FIELDS = new Set(['from', 'sent', 'to', 'cc', 'bcc', 'subject', 'date', 'reply-to', 'importance']);
+
+function headerContinuation(
+  lines: string[],
+  j: number,
+  inField: boolean,
+  seenGap: boolean,
+): 'field' | 'fold' | 'body' {
+  const first = lines[j] ?? '';
+  const ahead: string[] = [];
+  for (let k = j; k < lines.length && ahead.length < 12; k++) {
+    const l = lines[k] ?? '';
+    if (l.trim() !== '') ahead.push(l);
+  }
+  const headerish = (l: string): boolean =>
+    FIELD_RE.test(l) || /^[ \t]/.test(l) || FOLD_LEFTOVER_RE.test(l.trim());
+  const share = ahead.filter(headerish).length / ahead.length;
+  const laterField = ahead.slice(1).some((l) => FIELD_RE.test(l));
+
+  const m = FIELD_RE.exec(first);
+  const name = (m?.[1] ?? '').toLowerCase();
+  if (m && share >= 0.75 && laterField && (seenGap || !PRESENTATION_FIELDS.has(name))) {
+    return 'field';
+  }
+  if (inField && (FOLD_LEFTOVER_RE.test(first.trim()) || /^[ \t]/.test(first)) && laterField && share >= 0.75) {
+    return 'fold';
+  }
+  return 'body';
 }
 
 /** Find all fields with a given name, case-insensitively, in input order. */

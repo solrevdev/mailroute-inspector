@@ -4,7 +4,18 @@
 
 ## Status
 
-Detection against real Outlook on the web is **unverified**. The end-to-end tests run against synthetic fixture pages that imitate a message-details dialog. They do not prove that the real Outlook DOM matches. This file will record real test results once someone has run them on a non-sensitive test message.
+Detection has had one real test so far. The end-to-end tests run against synthetic fixture pages, which do not prove that the real Outlook DOM matches.
+
+## Real test log
+
+| Date | Browser | Outlook origin | Result |
+| --- | --- | --- | --- |
+| 2026-11-18 | Chrome, Dev Agents profile, unpacked | `outlook.cloud.microsoft` | Detect from page found the open *Message details* dialog and identified the recipient at High. |
+
+What that test showed about the real dialog:
+
+- The dialog text starts with the title "Message details". The scan and the parser now skip text above the first header.
+- Folded headers lose their indent, and blank lines appear inside them (for example inside `ARC-Seal` before `b=`). The parser used to stop at the first blank line, which could drop later headers. It now reads on when the next lines still look like headers, and still stops at a real message body, including a forwarded message quoted in it.
 
 ## What detection does
 
