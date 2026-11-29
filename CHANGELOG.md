@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - A `pages.yml` workflow that tests the page and deploys it to GitHub Pages on every push to `main`.
 - A `web` Playwright project, run in CI, that checks the golden result, XSS payloads, the CSP and that no request leaves the page.
 
+### Fixed
+
+- CI, Pages and release builds now check out Git LFS files, so they ship real icons, not LFS pointer files.
+
 ## [0.1.0] - Unreleased
 
 ### Added

@@ -34,12 +34,19 @@ test('HTML and script payloads render as inert text', async ({ page }) => {
   await expect(page.locator('#result')).toContainText('<script>');
 });
 
+test('icons load as real images, not Git LFS pointer files', async ({ page }) => {
+  await page.goto('./');
+  const icon = page.locator('.masthead__icon');
+  await expect(icon).toBeVisible();
+  expect(await icon.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
 test('Detect is replaced by a link to the extension, and help covers each mail app', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'Detect from page' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Get the browser extension' })).toHaveAttribute(
     'href',
-    'https://github.com/solrevdev/mailroute-inspector/releases',
+    'https://github.com/solrevdev/mailroute-inspector#install',
   );
   for (const app of ['Outlook', 'Gmail', 'Thunderbird']) {
     await expect(page.getByText(`How to get headers from ${app}`)).toBeVisible();

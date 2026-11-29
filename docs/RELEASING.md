@@ -83,6 +83,8 @@ One-time setup: in the repo's **Settings** > **Pages**, set **Source** to **GitH
 2. Open **Deployments** on the repo home page, or the `github-pages` environment under **Settings** > **Environments**. The latest deployment should name your commit and link the URL.
 3. Open `https://solrevdev.com/mailroute-inspector/` and run the web page checks in [TESTING.md](TESTING.md#web-page). A hard reload skips any cached copy.
 
+Icons are stored in Git LFS, so every workflow checks out with `lfs: true`. Without it, the build ships LFS pointer files in place of the PNG and SVG icons.
+
 To redeploy without a new commit, run the `Pages` workflow from the Actions tab with **Run workflow**.
 
 ## Chrome Web Store

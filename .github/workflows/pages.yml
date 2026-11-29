@@ -23,6 +23,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Icons are stored in Git LFS; without this the build ships pointer files.
+          lfs: true
 
       - uses: actions/setup-node@v7
         with:

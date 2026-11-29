@@ -78,7 +78,7 @@ One codebase builds two outputs. The parser, evidence engine and popup code are 
 
 The web build differs in three ways:
 
-- **Entry.** `src/web/index.html` loads `src/popup/main.ts`, `src/popup/styles.css` and `src/web/web.css`. `chrome.*` APIs are missing on a web page, so the popup code hides Detect. The page shows a link to the extension's releases in its place, and the "How to get headers" steps for Outlook, Gmail and Thunderbird.
+- **Entry.** `src/web/index.html` loads `src/popup/main.ts`, `src/popup/styles.css` and `src/web/web.css`. A web page cannot read another tab, so the page has no Detect button and `main.ts` treats it as optional. The page links to the extension's install steps in its place, and the "How to get headers" steps for Outlook, Gmail and Thunderbird.
 - **Paths.** `base: './'` gives relative asset paths, so the page works under `/mailroute-inspector/`.
 - **CSP.** The build adds a `<meta http-equiv="Content-Security-Policy">` tag: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'`. Only the build adds it, because the policy would block the Vite dev server's live-reload connection. A meta tag cannot set `frame-ancestors`, and GitHub Pages cannot set headers, so the page can be framed. See [THREAT_MODEL.md](THREAT_MODEL.md#hosted-web-page).
 
