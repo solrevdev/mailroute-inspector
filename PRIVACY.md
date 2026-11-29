@@ -1,12 +1,12 @@
 # Privacy policy
 
-Last updated: 18 November 2026
+Last updated: 29 November 2026
 
-MailRoute Inspector is a browser extension that reads email headers you give it and shows which of your addresses a message was sent to. This policy explains what it does with data.
+MailRoute Inspector is a browser extension, and a web page at `https://solrevdev.com/mailroute-inspector/`, that reads email headers you give it and shows which of your addresses a message was sent to. This policy explains what each does with data.
 
 ## Summary
 
-MailRoute Inspector does not collect, send, sell or share any data. All analysis happens inside your browser. The extension has no server.
+MailRoute Inspector does not collect, send, sell or share any data. All analysis happens inside your browser. The extension has no server, and the web page is static files with no server code.
 
 ## What the extension reads
 
@@ -33,6 +33,16 @@ When you click a **Copy** button, the extension writes the address or the eviden
 - `scripting`: lets the extension run the one-off read described above in that tab.
 
 The extension does not request host permissions, storage, clipboard read, web request or background access.
+
+## The web page
+
+The web page runs the same code as the popup, without **Detect from page**. It cannot read other tabs.
+
+- **What it reads.** Only the headers you paste into it.
+- **What it stores.** Nothing. Pasted headers and results live only in the page's memory and are gone when you reload or close it.
+- **What it sends.** Nothing. Its content security policy sets `connect-src 'none'`, so the browser blocks any network request from the page's code. You can check this in your browser's DevTools.
+- **Tracking.** No analytics, cookies, fonts or third-party assets.
+- **Hosting.** GitHub Pages serves the files. GitHub may log your visit, as it does for any Pages site. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The page itself sends GitHub nothing after it loads.
 
 ## Third parties
 

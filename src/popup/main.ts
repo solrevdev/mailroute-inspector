@@ -70,7 +70,8 @@ const input = byId<HTMLTextAreaElement>('headers');
 const result = byId<HTMLElement>('result');
 const liveSummary = byId<HTMLElement>('live-summary');
 const notice = byId<HTMLElement>('notice');
-const detectBtn = byId<HTMLButtonElement>('detect');
+// The hosted web page has no Detect button: a web page cannot read another tab.
+const detectBtn = document.getElementById('detect') as HTMLButtonElement | null;
 const copyEvidenceBtn = byId<HTMLButtonElement>('copy-evidence');
 const clearBtn = byId<HTMLButtonElement>('clear');
 const howto = byId<HTMLDetailsElement>('howto');
@@ -407,7 +408,8 @@ copyEvidenceBtn.addEventListener('click', () => {
   });
 });
 
-detectBtn.addEventListener('click', () => {
+detectBtn?.addEventListener('click', () => {
+  if (!detectBtn) return;
   if (!hasExtensionApis()) {
     showNotice('Detect from page only works when MailRoute Inspector is opened from the browser toolbar. Paste the headers instead.');
     howto.open = true;

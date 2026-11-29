@@ -1,0 +1,98 @@
+/* Overrides that turn the 380px popup into a full page. Loaded after the popup styles. */
+
+html,
+body.web {
+  font-size: 14.5px;
+}
+
+body.web {
+  width: auto;
+  min-height: 100vh;
+}
+
+.web .app {
+  max-width: 680px;
+  margin: 0 auto;
+  gap: 18px;
+  padding: 32px 16px 24px;
+}
+
+.web .masthead__icon {
+  width: 40px;
+  height: 40px;
+}
+
+.web .masthead__title {
+  font-size: 1.6rem;
+}
+
+.web .masthead__tagline {
+  font-size: 1rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+.web .input__field {
+  min-height: 9rem;
+  font-size: 12.5px;
+}
+
+.web .howto {
+  font-size: 13px;
+}
+
+.web .howto + .howto {
+  margin-top: -6px;
+}
+
+.web a {
+  color: var(--brand);
+}
+
+.extension-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.extension-cta p {
+  margin: 0;
+  flex: 1 1 260px;
+  color: var(--ink-2);
+}
+
+.web .extension-cta .btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.footer--web {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.footer--web p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.footer__small {
+  max-width: 60ch;
+  font-size: 11.5px;
+}

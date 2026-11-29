@@ -2,6 +2,8 @@
 
 MailRoute Inspector is a Manifest V3 extension with one page: the toolbar popup. All parsing and analysis run in the popup. There is no background service worker, no content script that runs on its own, and no network code.
 
+The same code also builds a static web page, served at `https://solrevdev.com/mailroute-inspector/`. See [Two build targets](#two-build-targets).
+
 ## Modules
 
 | Path | Role |
@@ -10,7 +12,8 @@ MailRoute Inspector is a Manifest V3 extension with one page: the toolbar popup.
 | `src/parser/` | Pure function that turns raw header text into a list of `HeaderField` values plus warnings. Handles folding, CRLF and LF, repeated and mixed-case names, size limits, and stops at the first blank line so the body is never read. No DOM, no browser APIs. |
 | `src/evidence/` | Pure function that turns parsed fields into an `Analysis`. Extracts candidate addresses from recipient headers, ranks them, groups them by address, detects conflicts and assigns an evidence level. No DOM, no browser APIs. |
 | `src/outlook/` | The function injected into the active tab by **Detect from Outlook**, and the popup-side code that calls it. Returns an `OutlookScanResult`. |
-| `src/popup/` | Popup HTML, CSS and TypeScript. Wires input, buttons and copy actions, and renders an `Analysis` as text nodes. |
+| `src/popup/` | Popup HTML, CSS and TypeScript. Wires input, buttons and copy actions, and renders an `Analysis` as text nodes. The web page uses the same `main.ts` and `styles.css`. |
+| `src/web/` | Web page HTML (`index.html`) and `web.css` for a wider layout. |
 | `src/assets/` | Icon source SVG. PNG sizes 16, 32, 48 and 128 are generated into `public/icons/` by `npm run icons`. |
 | `public/manifest.json` | The extension manifest. Vite copies `public/` into `dist/` unchanged. |
 
@@ -63,3 +66,20 @@ The extension has nothing to do when the popup is closed. A service worker would
 - Output is not minified and has no source maps. Readable code makes store review and audit easier, and the bundle is small.
 - The build target is Chrome 120, matching `minimum_chrome_version`.
 - `npm run package` zips the contents of `dist/` into `release/` with `manifest.json` at the root. See [RELEASING.md](RELEASING.md).
+
+## Two build targets
+
+One codebase builds two outputs. The parser, evidence engine and popup code are shared.
+
+| Target | Command | Config | Output | Ships as |
+| --- | --- | --- | --- | --- |
+| Extension | `npm run build` | `vite.config.ts` | `dist/` | ZIP on a GitHub Release, from a `v*` tag |
+| Web page | `npm run build:web` | `vite.web.config.ts` | `dist-web/` | GitHub Pages, on every push to `main` |
+
+The web build differs in three ways:
+
+- **Entry.** `src/web/index.html` loads `src/popup/main.ts`, `src/popup/styles.css` and `src/web/web.css`. `chrome.*` APIs are missing on a web page, so the popup code hides Detect. The page shows a link to the extension's releases in its place, and the "How to get headers" steps for Outlook, Gmail and Thunderbird.
+- **Paths.** `base: './'` gives relative asset paths, so the page works under `/mailroute-inspector/`.
+- **CSP.** The build adds a `<meta http-equiv="Content-Security-Policy">` tag: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'`. Only the build adds it, because the policy would block the Vite dev server's live-reload connection. A meta tag cannot set `frame-ancestors`, and GitHub Pages cannot set headers, so the page can be framed. See [THREAT_MODEL.md](THREAT_MODEL.md#hosted-web-page).
+
+`npm run preview:web` serves `dist-web/` at `http://localhost:4174/`.

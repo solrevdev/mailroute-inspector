@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Hosted web page at <https://solrevdev.com/mailroute-inspector/>. It reuses the popup code, links to the extension in place of **Detect from page**, and shows how to get headers in Outlook, Gmail and Thunderbird.
+- `npm run build:web` and `npm run preview:web` build and serve the page from `dist-web/`.
+- A strict content security policy on the page, with `connect-src 'none'`, so it cannot send data anywhere.
+- A `pages.yml` workflow that tests the page and deploys it to GitHub Pages on every push to `main`.
+- A `web` Playwright project, run in CI, that checks the golden result, XSS payloads, the CSP and that no request leaves the page.
+
 ## [0.1.0] - Unreleased
 
 ### Added

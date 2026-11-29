@@ -28,11 +28,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run build:web
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      # dist/ is already built above, so run Playwright directly rather than test:e2e.
+      # dist/ and dist-web/ are already built above, so run Playwright directly rather than test:e2e.
       - name: End-to-end tests
         run: npx playwright test
 

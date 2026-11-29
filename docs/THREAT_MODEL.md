@@ -1,6 +1,6 @@
 # Threat model
 
-This document lists what the extension protects, who might attack it, how it defends itself and what risks remain.
+This document lists what the extension protects, who might attack it, how it defends itself and what risks remain. The hosted web page has its own section at the end.
 
 ## Assets
 
@@ -63,3 +63,31 @@ This document lists what the extension protects, who might attack it, how it def
 - **Copied data leaves the extension.** Once the user copies an address or evidence, other apps can read the clipboard.
 - **Browser or extension compromise.** If the browser profile is compromised, these mitigations do not help.
 - **Unverified real Outlook behaviour.** Detection has been tested only against synthetic fixture pages until a real test is recorded in [TESTING.md](TESTING.md).
+
+## Hosted web page
+
+The page at `https://solrevdev.com/mailroute-inspector/` runs the popup code as a static GitHub Pages site. It has no Detect, so it never reads another tab. The parser, evidence engine and `textContent` rendering protect it as they do the popup.
+
+### Threats
+
+- **Account takeover.** Whoever controls the `solrevdev` GitHub account controls the page, and could serve code that sends pasted headers away.
+- **Changed hosted code.** Users must trust that the page serves the repo's code, not something else.
+- **A third-party script or request.** An analytics tag, web font or CDN script would add a party that sees visits or could run code.
+- **Framing.** A meta tag cannot set `frame-ancestors`, and Pages cannot set headers, so another site can show the page in a frame.
+- **Users wary of pasting into a web page.** They may not trust it, even though it sends nothing.
+
+### Mitigations
+
+- Two-factor login stays on for the GitHub account.
+- The repo is public, and only CI builds and deploys the page, after lint, typecheck, unit tests and the `web` Playwright tests pass. Anyone can compare the live files with the repo.
+- The build adds a strict CSP meta tag: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'`. `connect-src 'none'` blocks every network request from the page's code, and anyone can check that in DevTools.
+- No analytics, cookies, fonts or third-party assets.
+- Pasted headers live only in page memory and vanish on reload.
+- An e2e test fails if any request leaves the page after load while pasting and copying.
+
+### Residual risks
+
+- **Account compromise beats the CSP.** An attacker who controls the repo can change the CSP too. Two-factor login is the main defence.
+- **Framing.** Low risk. The page has no actions worth hijacking: no login, no settings and nothing it sends.
+- **GitHub sees visits.** GitHub Pages may log IP addresses and user agents, as for any Pages site. It never sees pasted headers.
+- **The page can run ahead of the extension.** It deploys on every push to `main`, the extension only from tags. Both run the same tested code, so this matters for support, not security.

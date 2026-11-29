@@ -15,10 +15,12 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test",
+    "test:e2e": "npm run build && npm run build:web && playwright test",
     "icons": "node scripts/build-icons.mjs",
     "package": "npm run build && node scripts/package.mjs",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run build:web",
+    "build:web": "tsc --noEmit -p tsconfig.json && vite build --config vite.web.config.ts",
+    "preview:web": "vite preview --config vite.web.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

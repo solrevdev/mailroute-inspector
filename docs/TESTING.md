@@ -19,7 +19,16 @@ npx playwright install chromium   # first time only
 npm run test:e2e
 ```
 
-Playwright loads the built extension from `dist/` into Chromium and drives the popup. Tests that cover **Detect from Outlook** use local fixture pages under `tests/e2e/fixtures/`.
+`npm run test:e2e` builds both targets and runs two Playwright projects:
+
+| Project | Loads | Covers |
+| --- | --- | --- |
+| `extension` | The built extension from `dist/`, in Chromium | The popup, and **Detect from Outlook** against local fixture pages under `tests/e2e/fixtures/` |
+| `web` | `dist-web/`, served by `vite preview` on port 4174 | `tests/e2e/web.spec.ts`: the golden fixture result, an inert XSS payload, the extension link in place of Detect, the CSP meta tag, and no network request after load while you paste and copy |
+
+Run one project with `npx playwright test --project=web` (or `--project=extension`). Build first.
+
+To look at the web page yourself, run `npm run build:web && npm run preview:web` and open `http://localhost:4174/`.
 
 **The fixture pages are synthetic.** They imitate the shape of a message-details dialog so the tests are repeatable. They are not copies of Outlook's real DOM, and a pass against them says nothing about whether detection works in real Outlook.
 
@@ -90,6 +99,18 @@ Use VoiceOver on macOS (Cmd+F5) or NVDA on Windows.
 - [ ] Buttons have clear names.
 - [ ] The result, its evidence level and any error are announced when they appear.
 - [ ] Copy confirmation is announced.
+
+### Web page
+
+Run this after the first deploy and after any change to the page, on `https://solrevdev.com/mailroute-inspector/`, in Safari, Firefox and on a phone.
+
+- [ ] The page loads with styles, and the layout fits the screen with no sideways scroll.
+- [ ] Paste `tests/fixtures/golden.txt`. The page shows `software@example.com` at High.
+- [ ] There is no **Detect from page** button. The extension link opens the GitHub Releases page.
+- [ ] The "How to get headers" steps show for Outlook, Gmail and Thunderbird.
+- [ ] **Copy** and **Copy evidence** work.
+- [ ] In DevTools, the Network tab shows no request after load while you paste and copy, and the Console shows no CSP errors.
+- [ ] Reload. The pasted headers are gone.
 
 ## Testing against real Outlook
 

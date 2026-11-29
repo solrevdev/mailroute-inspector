@@ -104,6 +104,12 @@ Other clients: Gmail calls it *Show original*; Thunderbird calls it *View Source
 
 Open **View message details** for one message, then click the icon and **Detect from page**. The extension reads only the visible dialog text or your current selection, and only after you click. If it finds no headers, or headers from more than one message, it says so and asks you to paste instead. See [docs/OUTLOOK_LIMITATIONS.md](docs/OUTLOOK_LIMITATIONS.md).
 
+## Use it in the browser
+
+No extension? Open [solrevdev.com/mailroute-inspector](https://solrevdev.com/mailroute-inspector/) in any browser, including Safari and phones, and paste the headers. It runs the same code as the popup, without **Detect from page**.
+
+The page sends nothing. Its content security policy sets `connect-src 'none'`, so it cannot make network requests, which you can check in DevTools. Pasted headers vanish when you reload. See [PRIVACY.md](PRIVACY.md#the-web-page).
+
 ## Permissions
 
 | Permission | Why |
@@ -118,7 +124,7 @@ No host permissions, no `storage`, no `clipboardRead`, no `webRequest`, no backg
 - Outlook on the web changes its page often. Detection reads visible text, so it may stop finding the dialog. Pasting always works.
 - Outlook may strip some headers, such as `X-Original-To`, before showing them. If the headers do not record the original address, nothing can recover it.
 - Pasted text cannot prove which headers your own servers added. Forged headers can mislead any header tool.
-- Desktop Chrome and Brave only. Not tested in Edge, Firefox or mobile browsers.
+- The extension runs in desktop Chrome and Brave only. It is not tested in Edge, Firefox or mobile browsers. Use the web page there.
 
 ## Roadmap
 
@@ -129,7 +135,7 @@ Planned features each have a spec in [docs/specs/](docs/specs/README.md) and a l
 | [Gmail support](docs/specs/001-gmail-support.md): Detect from *Show original*, plus-address notes | Planned |
 | [Outlook add-in](docs/specs/002-outlook-add-in.md): headers without opening *View message details* | Parked: the tenant blocks custom add-ins |
 | [Firefox](docs/specs/003-firefox.md): same extension, signed for Firefox | Idea |
-| [Hosted web page](docs/specs/004-web-page.md): paste headers at solrevdev.com, nothing to install | Planned |
+| [Hosted web page](docs/specs/004-web-page.md): paste headers at [solrevdev.com/mailroute-inspector](https://solrevdev.com/mailroute-inspector/), nothing to install | Done |
 
 For similar tools and how this one differs, see [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
 
@@ -138,7 +144,9 @@ For similar tools and how this one differs, see [docs/PRIOR_ART.md](docs/PRIOR_A
 ```bash
 npm run dev          # rebuild dist/ on change
 npm test             # unit tests (Vitest)
-npm run test:e2e     # build, then browser tests (Playwright) on synthetic pages
+npm run test:e2e     # build both targets, then browser tests (Playwright)
+npm run build:web    # build the web page into dist-web/
+npm run preview:web  # serve dist-web/ at http://localhost:4174/
 npm run lint
 npm run typecheck
 npm run check        # lint, typecheck, test and build
@@ -153,7 +161,8 @@ Test fixtures use `example.com`, `example.net` and `example.org` only. Never com
 | `src/parser/` | Pure header parser and address helpers |
 | `src/evidence/` | Evidence engine and levels |
 | `src/outlook/` | Page scan injected on click |
-| `src/popup/` | Toolbar popup |
+| `src/popup/` | Toolbar popup, also used by the web page |
+| `src/web/` | Web page HTML and wider layout CSS |
 | `src/assets/` | Source SVG icons |
 | `public/` | `manifest.json` and generated PNG icons |
 | `tests/` | Unit tests, fixtures and Playwright tests |
@@ -161,7 +170,7 @@ Test fixtures use `example.com`, `example.net` and `example.org` only. Never com
 
 ## Releasing
 
-Bump the version in `package.json` and `public/manifest.json`, update [CHANGELOG.md](CHANGELOG.md), then push a tag such as `v0.1.0`. CI builds the ZIP and creates the GitHub Release. Steps for the Chrome Web Store are in [docs/RELEASING.md](docs/RELEASING.md).
+Bump the version in `package.json` and `public/manifest.json`, update [CHANGELOG.md](CHANGELOG.md), then push a tag such as `v0.1.0`. CI builds the ZIP and creates the GitHub Release. The web page deploys on every push to `main`. Steps for the Chrome Web Store are in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## References
 

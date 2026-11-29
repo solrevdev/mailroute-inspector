@@ -1,12 +1,13 @@
 # Releasing
 
-There are three ways to run MailRoute Inspector. This file covers each, then the Chrome Web Store.
+There are three ways to run the extension, plus the hosted web page. This file covers each, then the Chrome Web Store.
 
 | Route | Who | How |
 | --- | --- | --- |
 | Local unpacked | The maintainer | Load `dist/` from the local repository in Brave (primary) and in the **Dev Agents** Chrome profile (testing). |
 | GitHub Releases | Anyone | Download the ZIP from a release, unzip, Load unpacked. |
 | Chrome Web Store | Anyone, later and optional | Install from the store. Brave installs from the Chrome Web Store too. |
+| Web page | Anyone, any browser | Open `https://solrevdev.com/mailroute-inspector/`. No install. |
 
 ## Local unpacked
 
@@ -62,6 +63,27 @@ If the workflow fails, fix the problem, delete the tag (`git push --delete origi
 4. Open `brave://extensions` or `chrome://extensions`, turn on Developer mode, click **Load unpacked** and select the folder.
 
 To update, replace the folder's contents with the new release and click reload on the extension's card.
+
+## Web page
+
+The web page and the extension ship on different triggers:
+
+- **Web page:** the `Pages` workflow (`.github/workflows/pages.yml`) deploys on every push to `main`, and on manual dispatch.
+- **Extension:** the `Release` workflow deploys only from a `v*` tag.
+
+So the page can run ahead of the latest extension release. Keep `main` releasable.
+
+The `Pages` workflow runs lint, typecheck, unit tests, `npm run build:web` and the `web` Playwright project. If they pass, it publishes `dist-web/` with `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages`. A failed check means no deploy, and the last good version stays live.
+
+One-time setup: in the repo's **Settings** > **Pages**, set **Source** to **GitHub Actions**. Pages needs the repo to be public on the Free plan. `solrevdev.github.io` supplies the `solrevdev.com` domain, so this repo has no `CNAME` file.
+
+### Checking a deploy
+
+1. Open the **Actions** tab and find the `Pages` run for your commit. Every job should be green.
+2. Open **Deployments** on the repo home page, or the `github-pages` environment under **Settings** > **Environments**. The latest deployment should name your commit and link the URL.
+3. Open `https://solrevdev.com/mailroute-inspector/` and run the web page checks in [TESTING.md](TESTING.md#web-page). A hard reload skips any cached copy.
+
+To redeploy without a new commit, run the `Pages` workflow from the Actions tab with **Run workflow**.
 
 ## Chrome Web Store
 
